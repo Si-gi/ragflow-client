@@ -1,0 +1,67 @@
+{
+    "name": "si-gi/ragflow-client",
+    "description": "Framework-agnostic PHP client for the RAGFlow HTTP API (chat assistants, agents, streaming).",
+    "type": "library",
+    "license": "MIT",
+    "keywords": [
+        "ragflow",
+        "rag",
+        "llm",
+        "chatbot",
+        "api-client",
+        "sse"
+    ],
+    "authors": [
+        {
+            "name": "si-gi",
+            "homepage": "https://github.com/si-gi"
+        }
+    ],
+    "require": {
+        "php": ">=8.1",
+        "ext-mbstring": "*",
+        "symfony/http-client-contracts": "^3.0"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.64",
+        "phpstan/phpstan": "^2.0",
+        "phpunit/phpunit": "^10.5 || ^11.0 || ^12.0",
+        "rector/rector": "^2.0",
+        "symfony/http-client": "^6.4 || ^7.0 || ^8.0"
+    },
+    "suggest": {
+        "symfony/http-client": "Default HTTP client used by Ragflow::create()"
+    },
+    "autoload": {
+        "psr-4": {
+            "SiGi\\Ragflow\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "SiGi\\Ragflow\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "phpstan": "phpstan analyse --memory-limit=512M",
+        "cs": "php-cs-fixer fix --dry-run --diff",
+        "cs-fix": "php-cs-fixer fix",
+        "rector": "rector process --dry-run",
+        "rector-fix": "rector process",
+        "qa": [
+            "@cs",
+            "@rector",
+            "@phpstan",
+            "@test"
+        ]
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "0.1.x-dev"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}
